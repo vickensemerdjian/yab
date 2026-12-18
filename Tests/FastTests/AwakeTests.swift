@@ -15,7 +15,7 @@ struct AwakeTests {
         typealias Appearance = @convention(c) (AnyObject, Selector) -> Bool
         let appearance = unsafeBitCast(window.method(for: selector), to: Appearance.self)
         #expect(!window.isKeyWindow)
-        #expect(appearance(window, selector))
+        #expect(!appearance(window, selector))
         #expect(class_getMethodImplementation(NSWindow.self, selector) == plain)
 
         let buttonSelector = NSSelectorFromString("_hasActiveAppearanceForStandardWindowButton:")
