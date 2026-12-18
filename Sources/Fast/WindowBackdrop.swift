@@ -93,7 +93,7 @@ final class WindowBackdropView: NSView {
         wantsLayer = true
         glass.material = .hudWindow
         glass.blendingMode = .behindWindow
-        glass.state = .active
+        glass.state = .followsWindowActiveState
         glass.frame = bounds
         glass.autoresizingMask = [.width, .height]
         coating.frame = bounds
